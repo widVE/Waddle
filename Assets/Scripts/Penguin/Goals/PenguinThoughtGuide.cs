@@ -23,6 +23,8 @@ namespace Waddle {
                 yield return null;
             }
 
+            yield return 20f;
+
             StringHash32 afterSign = "AfterSign";
             if (!progress.HasFlag(afterSign)) {
                 brain.Animator.SetBool("AttackedTwice", true);

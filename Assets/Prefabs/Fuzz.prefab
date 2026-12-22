@@ -183,7 +183,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8054507916665205627}
   m_Layer: 0
-  m_Name: GuidePenguin
+  m_Name: Fuzz
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -266,7 +266,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 47cdc937d139409479d3ad91c0868de8, type: 2}
+  - {fileID: 2100000, guid: 24888f812d40655499f548ce4bb1b26f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -421,6 +421,7 @@ MonoBehaviour:
   FirstWalkNode: {fileID: 0}
   SecondWalkNode: {fileID: 0}
   ThirdWalkNode: {fileID: 0}
+  SensorCollider: {fileID: 0}
 --- !u!114 &3894774032880269684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,6 +452,8 @@ MonoBehaviour:
   Position: {fileID: 8054507916665205627}
   Animator: {fileID: 313170052202104690}
   BeakAudio: {fileID: 7765393946256287025}
+  Vocalizations: {fileID: 0}
+  Type: 0
   LookSmoothing: {fileID: 256148236749210120}
   Steering: {fileID: 6232569876703109891}
   Feet: {fileID: 7105023795767545476}
@@ -458,6 +461,7 @@ MonoBehaviour:
     IdleWait: 4
     IdleWaitRandom: 4
     WanderRadius: 2
+  DefaultVocalize: {fileID: 0}
   m_DEBUGLookAt: {fileID: 0}
   m_DEBUGWalkTo: {fileID: 0}
 --- !u!114 &6232569876703109891
