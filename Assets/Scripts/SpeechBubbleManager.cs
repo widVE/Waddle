@@ -2,6 +2,8 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Numerics;
 
 public class SpeechBubbleManager : MonoBehaviour
 {
@@ -31,10 +33,42 @@ public class SpeechBubbleManager : MonoBehaviour
 
     private bool dialogueRunning;
 
+    [SerializeField]
+    bool _startWithinDistance = false;
+
+    [SerializeField]
+
+    Transform _startTransform;
+
+    [SerializeField]
+    float _startDistance = 1f;
+
+    bool _started = false;
+
     private void Update()
     {
-        CheckDistanceTriggers();
-        CheckInterruptEnd();
+        if(_startWithinDistance)
+        {
+            if(UnityEngine.Vector3.Distance(_startTransform.position, gameObject.transform.position) < _startDistance)
+            {
+                if(!dialogueRunning && !_started)
+                {
+                    StartDialogue();
+                    _started = true;
+                }
+            }
+
+            if(dialogueRunning)
+            {
+                CheckDistanceTriggers();
+                CheckInterruptEnd();
+            }
+        }
+        else
+        {
+            CheckDistanceTriggers();
+            CheckInterruptEnd();
+        }
     }
 
     // --------------------------------------------------
@@ -43,7 +77,10 @@ public class SpeechBubbleManager : MonoBehaviour
 
     void Start()
     {
-        StartDialogue();
+        if(!_startWithinDistance)
+        {
+            StartDialogue();
+        }
     }
 
     public void StartDialogue()
@@ -114,12 +151,12 @@ public class SpeechBubbleManager : MonoBehaviour
             if (bubble.targetObject == null)
                 continue;
 
-            Vector3 destination = bubble.worldPosition;
+            UnityEngine.Vector3 destination = bubble.worldPosition;
 
             if (bubble.positionTransform != null)
                 destination = bubble.positionTransform.position;
 
-            float distance = Vector3.Distance(
+            float distance = UnityEngine.Vector3.Distance(
                 bubble.targetObject.position,
                 destination
             );
